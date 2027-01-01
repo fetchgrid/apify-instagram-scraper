@@ -11,6 +11,7 @@
     "categories": ["SOCIAL_MEDIA", "MARKETING", "LEAD_GENERATION"]
   },
   "input": "./input_schema.json",
+  "output": "./output_schema.json",
   "storages": {
     "dataset": "./dataset_schema.json"
   },
