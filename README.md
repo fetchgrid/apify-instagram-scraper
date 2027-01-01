@@ -1,17 +1,41 @@
-# Instagram Reels Save Count, Account Country & Creator Email Scraper (Apify Actor)
+# Instagram Reels Save Count, Account Country & Creator Email Scraper
 
-Extract the three highest-intent public Instagram signals that standard web scrapers strip out — **without providing Instagram session cookies or configuring residential proxies**:
+Extract the **three highest-intent public Instagram signals** that standard web scrapers miss — **with zero Instagram session cookies, zero burner logins, and sub-2-second runtime**:
 
-1. **Reels `saveCount` & `shareCount`** (`mode: "reels_with_saves"`) — exact bookmark/save counts, reshare counts, plays, likes, and comments for viral creative benchmarking.
-2. **Verified `"Account based in"` Country** (`mode: "account_country"`) — filter fake-location influencer profiles by Instagram's official transparency country (`US`, `GB`, `DE`, `JP`, `BR`, etc.).
-3. **Two-Stage Creator Public Email & Bio-Link Waterfall** (`mode: "creator_contacts"`) — checks `public_email`, biography text, WhatsApp buttons, and linked Linktree / Beacons / portfolio contact pages.
-4. **Clean Creator Profile Metadata** (`mode: "profile"`) — follower, following, media counts, verification status, and external links.
+| Signal | Extraction Mode | Why Standard Scrapers Fail | Example Output |
+| :--- | :--- | :--- | :--- |
+| **Reels `saveCount` & `shareCount`** | `reels_with_saves` | Public web GraphQL omits bookmark & reshare counts | `@nike` Reel `DhVeGJ2ohfv` → `saveCount: 695`, `playCount: 412900` |
+| **Hidden Business-Button `publicEmail`** | `creator_contacts` | Not visible in desktop web biography text | `@mkbhd` → `publicEmail: "business@mkbhd.com"` (bio text has no email) |
+| **Verified `"Account based in"` Country** | `account_country` | Official transparency country (`US`, `GB`, `DE`, `JP`, `BR`) | `@duolingo` → `region: "US"`, `country: "United States"` |
+| **Lookalike Similar Creators** | `similar_creators` | Recommended similar creator graph for seed expansion | `@gymshark` → 15–30 lookalike fitness & apparel creators |
+| **Fast Profile Metadata** | `profile` | Clean follower/following/media counts, bio & external links | `@natgeo` → `followerCount`, `isVerified`, `externalUrl` |
 
-## Need Sub-Second Synchronous REST or Remote MCP (No Container Cold Start)?
+---
 
-For real-time pipelines in **n8n**, **Clay**, **Claude Code**, **Cursor**, or **Python/Node.js** at up to **120–200 RPS** (from **\$0.35 / 1,000 calls**, non-expiring pay-as-you-go, \$0 on failed calls):
+## Quick Start Input Example
 
-- **Live Zero-Signup Checker & Free 1,000-Call Key (30s)**: https://api.fetchgrid.cc/get-api-key
+```json
+{
+  "mode": "reels_with_saves",
+  "usernames": ["nike", "mkbhd"],
+  "includeSaves": true,
+  "maxPagesPerUser": 1
+}
+```
+
+Switch `"mode"` to `"creator_contacts"`, `"account_country"`, `"similar_creators"`, or `"profile"` using the dropdown in Apify Console or via the Apify REST / MCP API.
+
+## Transparent Pay-Per-Event Pricing & Free Usage
+
+- **Zero Login / Proxy Configuration**: No Instagram cookies or residential proxy add-ons required.
+- **Lightweight Container (`128–256 MB` RAM)**: Finishes typical batches in **1–3 seconds** with minimal platform compute overhead.
+- **Pay Only for Delivered Dataset Items**: Failed or non-existent handles are skipped cleanly and never written to the dataset.
+
+## Need Sub-Second Synchronous REST or Remote MCP (Zero Container Cold Start)?
+
+For real-time pipelines in **n8n**, **Clay**, **Make**, **Claude Code**, or **Cursor** at high concurrency:
+
+- **Free 1,000-Call API Key (30s) & Live `@handle` Tester**: https://api.fetchgrid.cc/get-api-key
 - **Remote Streamable HTTP MCP**: `https://api.fetchgrid.cc/mcp`
 - **npm MCP Server**: `npx -y instagram-reels-mcp`
 - **n8n Community Node**: `n8n-nodes-fetchgrid`
