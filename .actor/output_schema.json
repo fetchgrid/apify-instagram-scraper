@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Instagram Reels Saves, Account Country & Email Output",
+  "description": "Structured public Instagram Reels with saveCount & shareCount, hidden business-button publicEmail, verified 'Account based in' country, and similar creators.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Instagram Extracted Dataset",
+      "description": "All extracted public Instagram items stored in the default dataset.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
