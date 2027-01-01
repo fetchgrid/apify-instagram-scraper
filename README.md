@@ -39,3 +39,6 @@ For real-time pipelines in **n8n**, **Clay**, **Make**, **Claude Code**, or **Cu
 - **Remote Streamable HTTP MCP**: `https://api.fetchgrid.cc/mcp`
 - **npm MCP Server**: `npx -y instagram-reels-mcp`
 - **n8n Community Node**: `n8n-nodes-fetchgrid`
+
+- **Apify Store Live Listing**: [https://apify.com/onedirection11/instagram-reels-saves-country-email-scraper](https://apify.com/onedirection11/instagram-reels-saves-country-email-scraper)
+- **RapidAPI Hub Live Listing**: [https://rapidapi.com/onedirection11-onedirection11-default/api/instagram-reels-save-count-country-and-email-api](https://rapidapi.com/onedirection11-onedirection11-default/api/instagram-reels-save-count-country-and-email-api)
