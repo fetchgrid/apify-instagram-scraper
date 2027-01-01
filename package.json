@@ -1,0 +1,17 @@
+{
+  "name": "fetchgrid-apify-instagram-scraper",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Apify Actor for extracting public Instagram Reels save_count, share_count, verified account country, and creator contact emails via FetchGrid synchronous API.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}

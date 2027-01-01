@@ -1,0 +1,44 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Instagram Extracted Results",
+      "transformation": {
+        "fields": [
+          "username",
+          "mode",
+          "country",
+          "region",
+          "followerCount",
+          "emails",
+          "shortcode",
+          "playCount",
+          "saveCount",
+          "shareCount",
+          "likeCount",
+          "commentCount",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "username": { "label": "Username", "format": "text" },
+          "mode": { "label": "Mode", "format": "text" },
+          "country": { "label": "Account Country", "format": "text" },
+          "region": { "label": "ISO-2", "format": "text" },
+          "followerCount": { "label": "Followers", "format": "number" },
+          "emails": { "label": "Public Emails", "format": "array" },
+          "shortcode": { "label": "Reel Code", "format": "text" },
+          "playCount": { "label": "Plays", "format": "number" },
+          "saveCount": { "label": "Saves", "format": "number" },
+          "shareCount": { "label": "Shares", "format": "number" },
+          "likeCount": { "label": "Likes", "format": "number" },
+          "commentCount": { "label": "Comments", "format": "number" },
+          "url": { "label": "URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

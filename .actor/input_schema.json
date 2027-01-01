@@ -1,0 +1,55 @@
+{
+  "title": "Instagram Reels Saves, Account Country & Email Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Extraction Mode",
+      "type": "string",
+      "description": "Select which public Instagram data slice to extract for each username.",
+      "enum": [
+        "reels_with_saves",
+        "account_country",
+        "creator_contacts",
+        "profile"
+      ],
+      "enumTitles": [
+        "Reels Metrics (play_count, save_count, share_count, like_count)",
+        "Verified Account Country ('Account based in' ISO-2 & country)",
+        "Creator Public Emails, WhatsApp & Bio Links Waterfall",
+        "Public Creator Profile & Bio Metadata"
+      ],
+      "default": "reels_with_saves",
+      "editor": "select"
+    },
+    "usernames": {
+      "title": "Instagram Usernames or Profile URLs",
+      "type": "array",
+      "description": "List of public Instagram @handles or https://instagram.com/<handle> URLs.",
+      "editor": "stringList",
+      "default": ["nike", "duolingo"]
+    },
+    "includeSaves": {
+      "title": "Include Reel save_count & share_count",
+      "type": "boolean",
+      "description": "When mode is reels_with_saves, include exact Reel save_count and share_count.",
+      "default": true
+    },
+    "maxPagesPerUser": {
+      "title": "Max Reels Pages per Username",
+      "type": "integer",
+      "description": "Number of Reels pages (~12 Reels per page) to fetch per account when mode is reels_with_saves.",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 10
+    },
+    "apiKey": {
+      "title": "Optional Direct FetchGrid API Key (BYOK)",
+      "type": "string",
+      "description": "Leave empty when running via Apify Store Pay-Per-Result, or paste your own free key from https://api.fetchgrid.cc/get-api-key for high-throughput direct runs.",
+      "isSecret": true,
+      "editor": "textfield"
+    }
+  },
+  "required": ["usernames"]
+}
