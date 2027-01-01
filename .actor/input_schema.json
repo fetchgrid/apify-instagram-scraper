@@ -6,18 +6,20 @@
     "mode": {
       "title": "Extraction Mode",
       "type": "string",
-      "description": "Select which public Instagram data slice to extract for each username.",
+      "description": "Choose which high-intent public Instagram dataset to extract for each handle.",
       "enum": [
         "reels_with_saves",
-        "account_country",
         "creator_contacts",
+        "account_country",
+        "similar_creators",
         "profile"
       ],
       "enumTitles": [
-        "Reels Metrics (play_count, save_count, share_count, like_count)",
-        "Verified Account Country ('Account based in' ISO-2 & country)",
-        "Creator Public Emails, WhatsApp & Bio Links Waterfall",
-        "Public Creator Profile & Bio Metadata"
+        "Reels Metrics (playCount, saveCount, shareCount, likeCount, commentCount)",
+        "Creator Public Business Email, Phone & Bio Links (e.g. hidden button email on @mkbhd)",
+        "Verified Account Country ('Account based in' ISO-2 region & country)",
+        "Similar Creators & Lookalike Accounts Discovery",
+        "Fast Public Creator Profile & Bio Metadata"
       ],
       "default": "reels_with_saves",
       "editor": "select"
@@ -27,12 +29,12 @@
       "type": "array",
       "description": "List of public Instagram @handles or https://instagram.com/<handle> URLs.",
       "editor": "stringList",
-      "default": ["nike", "duolingo"]
+      "default": ["nike", "mkbhd"]
     },
     "includeSaves": {
-      "title": "Include Reel save_count & share_count",
+      "title": "Include Reel saveCount & shareCount",
       "type": "boolean",
-      "description": "When mode is reels_with_saves, include exact Reel save_count and share_count.",
+      "description": "When mode is reels_with_saves, include exact Reel saveCount (bookmarks) and shareCount (reshares).",
       "default": true
     },
     "maxPagesPerUser": {
@@ -44,9 +46,9 @@
       "maximum": 10
     },
     "apiKey": {
-      "title": "Optional Direct FetchGrid API Key (BYOK)",
+      "title": "Optional Direct API Key (BYOK)",
       "type": "string",
-      "description": "Leave empty when running via Apify Store Pay-Per-Result, or paste your own free key from https://api.fetchgrid.cc/get-api-key for high-throughput direct runs.",
+      "description": "Leave empty when running on Apify Store Pay-Per-Event, or paste your own key from https://api.fetchgrid.cc/get-api-key for direct high-throughput runs.",
       "isSecret": true,
       "editor": "textfield"
     }
