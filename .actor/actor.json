@@ -2,9 +2,11 @@
   "actorSpecification": 1,
   "name": "instagram-reels-saves-country-email-scraper",
   "title": "Instagram Reels Save Count, Account Country & Email Scraper",
-  "description": "Extract public Instagram Reels save_count & share_count, verified 'Account based in' country, and public creator contact emails & bio links in fast synchronous JSON — zero Instagram cookies or proxies needed.",
+  "description": "Cookieless Instagram scraper extracting the 3 signals standard scrapers miss: Reels save_count & share_count, hidden business-button public_email, and verified 'Account based in' country.",
   "version": "0.1",
   "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 256,
   "meta": {
     "categories": ["SOCIAL_MEDIA", "MARKETING", "LEAD_GENERATION"]
   },
