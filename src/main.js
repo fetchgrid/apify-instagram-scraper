@@ -109,7 +109,10 @@ try {
             shareCount: it.shareCount ?? it.share_count ?? null,
             likeCount: it.likeCount ?? it.like_count ?? null,
             commentCount: it.commentCount ?? it.comment_count ?? null,
-            caption: it.caption ?? null,
+            caption:
+              typeof it.caption === 'object' && it.caption !== null
+                ? it.caption.text ?? null
+                : it.caption ?? null,
             takenAt: it.takenAt ?? it.taken_at ?? null,
           };
         });
